@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .quiz-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    #question {
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      padding: 10px;
+      border: none;
+      background: #f1f1f1;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover:not(:disabled) {
+      background: #667eea;
+      color: #fff;
+    }
+
+    #next-btn {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #667eea;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #next-btn:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .correct {
+      background-color: rgba(94, 255, 0, 0.8);
+    }
+
+    .wrong {
+      background-color: rgba(255, 0, 0, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-container">
+    <h2 id="question"></h2>
+
+    <div class="options"></div>
+
+    <button id="next-btn" disabled>Next</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "Hyper Text Markup Language",
+          "High Tech Modern Language",
+          "Hyper Transfer Markup Language",
+          "Home Tool Markup Language"
+        ],
+        answer: 0
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "JQuery", "CSS", "XML"],
+        answer: 2
+      },
+      {
+        question: "Which is not a JavaScript Framework?",
+        options: ["Python Script", "React", "Angular", "Vue"],
+        answer: 0
+      },
+      {
+        question: "Which is used for web development?",
+        options: ["Photoshop", "HTML", "Excel", "PowerPoint"],
+        answer: 1
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.querySelector(".options");
+    const nextBtn = document.getElementById("next-btn");
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = questions[currentIndex];
+      questionEl.innerText = q.question;
+
+      optionsEl.innerHTML = "";
+      nextBtn.disabled = true;
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.classList.add("option");
+
+        btn.addEventListener("click", () => {
+          // disable all options
+          Array.from(optionsEl.children).forEach(b => b.disabled = true);
+
+          if (index === q.answer) {
+            btn.classList.add("correct");
+            score++;
+          } else {
+            btn.classList.add("wrong");
+            optionsEl.children[q.answer].classList.add("correct");
+          }
+
+          nextBtn.disabled = false;
+        });
+
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+
+      if (currentIndex < questions.length) {
+        showQuestion();
+      } else {
+        questionEl.innerText = `Quiz Finished 🎉\nYour Score: ${score}/${questions.length}`;
+        optionsEl.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    });
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
